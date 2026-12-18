@@ -1,0 +1,34 @@
+:root { --blue: #4169e1; --dark: #172033; --light: #f4f7fb; --border: #dce3ee; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: var(--dark); background: var(--light); }
+header { background: white; padding: 24px max(5%, calc((100% - 1050px) / 2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+h1, h2, p { margin-top: 0; }
+h1 { color: var(--blue); margin-bottom: 5px; }
+header p { margin-bottom: 0; color: #687386; }
+.online { background: #eaf8ef; color: #257a43; padding: 9px 14px; border-radius: 20px; }
+.online span { display: inline-block; width: 9px; height: 9px; background: #2eb85c; border-radius: 50%; margin-right: 6px; }
+main { max-width: 1050px; margin: 28px auto; padding: 0 20px; }
+.panel { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 22px; }
+form { display: grid; gap: 15px; }
+label { display: grid; gap: 7px; font-weight: bold; }
+input, textarea { width: 100%; padding: 11px; border: 1px solid #bdc7d8; border-radius: 7px; font: inherit; }
+textarea { resize: vertical; }
+button { border: 0; background: var(--blue); color: white; padding: 11px 18px; border-radius: 7px; cursor: pointer; font-weight: bold; }
+button:disabled { opacity: .55; cursor: wait; }
+.small { padding: 8px 12px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+blockquote { margin: 10px 0; font-size: 18px; font-style: italic; }
+#quoteAuthor { color: #687386; margin-bottom: 0; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+.card { overflow: hidden; background: white; border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 3px 10px #15213a0c; }
+.card img { width: 100%; height: 185px; object-fit: cover; display: block; background: #e8edf5; }
+.card-body { padding: 15px; }
+.card h3 { margin: 0 0 7px; word-break: break-word; }
+.card p { color: #687386; min-height: 20px; word-break: break-word; }
+.card time { display: block; color: #929bab; font-size: 12px; margin-bottom: 12px; }
+.delete { background: #d84a4a; width: 100%; }
+.empty { text-align: center; color: #7c8799; padding: 35px; }
+.message { min-height: 20px; margin: 12px 0 0; color: #237741; }
+.message.error { color: #c33838; }
+#liveNotice { color: #257a43; font-size: 14px; }
+@media (max-width: 600px) { header { align-items: flex-start; gap: 18px; } .online { white-space: nowrap; } }

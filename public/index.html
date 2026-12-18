@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DropLive</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>DropLive</h1>
+        <p>Share images instantly with everyone online.</p>
+      </div>
+      <div class="online"><span></span><strong id="onlineCount">0</strong> online</div>
+    </header>
+
+    <main>
+      <section class="panel upload-panel">
+        <h2>Upload a new image</h2>
+        <form id="uploadForm">
+          <label>Title <input id="title" name="title" required maxlength="80" /></label>
+          <label>Description <textarea id="description" name="description" rows="3" maxlength="300"></textarea></label>
+          <label class="file-label">Choose JPEG, PNG or WEBP (max 5MB)
+            <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required />
+          </label>
+          <button type="submit">Upload image</button>
+        </form>
+        <p id="formMessage" class="message"></p>
+      </section>
+
+      <section class="panel quote-panel">
+        <div class="section-title"><h2>Quote from Public API</h2><button id="quoteButton" class="small">New quote</button></div>
+        <blockquote id="quoteText">Loading...</blockquote>
+        <p id="quoteAuthor"></p>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>Shared images</h2><span id="liveNotice"></span></div>
+        <div id="items" class="items"></div>
+        <p id="emptyMessage" class="empty">No images yet. Upload the first one!</p>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
